@@ -57,11 +57,12 @@ export function createLivingWebServer({
     const current = await read(context);
     if (current === null || current === undefined) return hidden();
     if (current instanceof Response) {
-      // A passthrough declaration may never lie about its upstream bytes.
-      if (produces && current.ok) {
+      // A typed reader must return the representation selected by HTTP.
+      if (produces && current.ok && current.status !== 204 && current.status !== 205) {
         const contentType = current.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
-        if (!produces.includes(contentType)) {
-          throw new TypeError("Living Web source returned a different media type than its declared representation");
+        if (contentType !== context.negotiatedType) {
+          current.body?.cancel().catch(() => {});
+          throw new TypeError("Living Web source returned a different media type than the selected representation");
         }
       }
       return current;

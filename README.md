@@ -124,10 +124,11 @@ pages: [{match: '/feed.rss.xml', name: 'rss', produces: ['application/rss+xml'],
   read: () => new Response(currentRss(), {headers: {'content-type': 'application/rss+xml; charset=utf-8'}})}]
 ```
 
-`authorizePublicRead` still runs before the reader. A successful response
-whose media type differs from the declaration, or a declared route that
-returns a TUFTE model instead of a `Response`, fails rather than being
-relabeled. Bytes, status and headers are the source's own.
+`authorizePublicRead` runs before the reader. For a route with several media
+types, use the reader's `context.negotiatedType` to select the source
+representation. Successful responses with representation content must return
+that exact media type. A mismatched response or a TUFTE model from a typed
+reader fails. Accepted bytes, status and headers are the source's own.
 
 ## Instance themes
 
