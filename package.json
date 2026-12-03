@@ -23,6 +23,7 @@
     "test/host.test.mjs"
   ],
   "scripts": {
+    "test:markdown:receiving": "node --test test/markdown-independent-receiving.test.mjs",
     "measure:source-read": "node scripts/measure-source-read-workload.mjs",
     "example:images": "node scripts/build-image-workbench.mjs"
   },
