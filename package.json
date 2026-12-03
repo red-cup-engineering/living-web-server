@@ -19,6 +19,7 @@
   ],
   "receivingTests": [
     "test/markdown-independent-receiving.test.mjs",
+    "test/typed-resource-receiving.test.mjs",
     "test/host.test.mjs"
   ],
   "scripts": {
