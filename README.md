@@ -104,12 +104,13 @@ and deadlines. The representation grants no AI training rights.
 
 The original [requirement](data/records/requirements-records/living-web-server-negotiates-authorized-markdown.json)
 and [issue #1](https://github.com/red-cup-engineering/living-web-server/issues/1)
-remain the acceptance owners. Native tests receive two application fixtures,
-changing original source, denied access, publisher policy and retained
-HTML/JSON. Original packaged TUFTE and Markdown tests own the shared codec,
-negotiation and bounds. Independently receiving a published package and actual
-public application is a separate release operation; source tests do not claim
-Cloudflare parity, search rank improvement or economic settlement.
+remain the acceptance owners. Run `npm run test:markdown:receiving` in the
+source checkout with its declared dependencies installed. Two application
+fixtures exercise changes to original source, denied access, publisher policy,
+retained HTML and JSON, weighted negotiation, HEAD, OPTIONS, and byte limits.
+TUFTE and Markdown own the shared projection and codec. Published-package
+receiving, public application receiving and any Cloudflare comparison require
+separate evidence.
 
 ## Declared feed and asset representations
 
